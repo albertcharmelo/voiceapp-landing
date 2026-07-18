@@ -1,0 +1,534 @@
+---
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>VoiceApp — Tu voz, escrita al instante</title>
+    <meta
+      name="description"
+      content="Dicta con una sola tecla. VoiceApp transcribe tu voz al español y la escribe donde tengas el cursor. Pensada para usarse con una sola mano."
+    />
+  </head>
+
+  <body>
+    <nav class="nav" data-reveal>
+      <div class="brand">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>VoiceApp</span>
+      </div>
+      <a class="btn btn-small" href="#descargar">Descargar</a>
+    </nav>
+
+    <!-- ─── Hero ──────────────────────────────────────────────── -->
+    <header class="hero">
+      <p class="badge" data-reveal>🎙 Dictado por voz para Windows 11</p>
+      <h1 data-reveal>
+        Tu voz, <span class="grad">escrita al instante</span>
+      </h1>
+      <p class="sub" data-reveal>
+        Mantén <kbd>Ctrl</kbd> + <kbd>.</kbd>, habla, y suelta.
+        El texto aparece donde tengas el cursor: WhatsApp, correo, documentos…
+        <strong>Todo con una sola mano.</strong>
+      </p>
+      <div class="cta-row" data-reveal>
+        <a class="btn btn-primary" href="#descargar" id="cta-hero">Descargar gratis</a>
+        <button class="btn btn-ghost" id="btn-demo">▶ Ver demo</button>
+      </div>
+
+      <!-- Demo interactiva: réplica del overlay real de la app -->
+      <div class="demo" data-reveal id="demo">
+        <div class="fake-chat">
+          <div class="fake-title">💬 Chat</div>
+          <div class="fake-msg them">¡Buenos días! ¿Cómo vas?</div>
+          <div class="fake-msg me" id="demo-sent" hidden></div>
+          <div class="fake-input">
+            <span id="demo-input" class="fake-caret"></span>
+          </div>
+        </div>
+
+        <div class="overlay-pill" id="pill" hidden>
+          <div class="mic-badge" id="pill-mic">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"></rect>
+              <path d="M5 12a7 7 0 0 0 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path>
+              <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            </svg>
+          </div>
+          <svg class="wave" id="wave" width="96" height="30" viewBox="0 0 96 30">
+            {Array.from({ length: 16 }).map((_, i) => (
+              <rect x={i * 6 + 1} y="13" width="3.5" height="4" rx="2" fill="#7ec8ff"></rect>
+            ))}
+          </svg>
+          <span class="pill-text" id="pill-label">Escuchando…</span>
+        </div>
+
+        <p class="demo-hint" id="demo-hint">
+          Pulsa <kbd>Ctrl</kbd> + <kbd>.</kbd> aquí mismo o dale a “Ver demo”
+        </p>
+      </div>
+    </header>
+
+    <!-- ─── Features ──────────────────────────────────────────── -->
+    <section class="features">
+      <h2 data-reveal>Hecha para que escribir <span class="grad">no cueste</span></h2>
+      <div class="grid">
+        <article class="card" data-reveal>
+          <div class="icon">🖐</div>
+          <h3>Una sola mano</h3>
+          <p>Un único atajo, <kbd>Ctrl</kbd> + <kbd>.</kbd>, hace todo. Sin menús, sin ratón, sin pasos extra.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">⚡</div>
+          <h3>Se escribe solo</h3>
+          <p>La transcripción se pega automáticamente donde tengas el cursor, en cualquier aplicación.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">🧠</div>
+          <h3>IA precisa en español</h3>
+          <p>Transcribe con Gemini en la nube: puntuación, tildes y naturalidad incluidas.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">📴</div>
+          <h3>Funciona sin internet</h3>
+          <p>Si la conexión falla, cambia sola a Whisper local. Tu dictado nunca se pierde.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">🫥</div>
+          <h3>Invisible hasta que hablas</h3>
+          <p>Vive en la bandeja del sistema. Solo aparece un elegante panel flotante mientras dictas.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon">🔒</div>
+          <h3>Privada</h3>
+          <p>Sin cuentas, sin historial, sin anuncios. Tu voz es tuya.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── Cómo funciona ─────────────────────────────────────── -->
+    <section class="how">
+      <h2 data-reveal>Tres pasos. <span class="grad">Nada más.</span></h2>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="num">1</span>
+          <h3>Mantén Ctrl + .</h3>
+          <p>Aparece el panel y empieza a escuchar.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="num">2</span>
+          <h3>Habla normal</h3>
+          <p>En español, a tu ritmo, como le hablarías a alguien.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="num">3</span>
+          <h3>Suelta la tecla</h3>
+          <p>El texto se escribe solo donde tengas el cursor.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ─── Descarga ──────────────────────────────────────────── -->
+    <section class="download" id="descargar">
+      <div class="dl-card" data-reveal>
+        <img src="/favicon.svg" alt="Icono de VoiceApp" width="72" height="72" class="dl-icon" />
+        <h2>Empieza a dictar hoy</h2>
+        <p>Gratis · Windows 11 · Instalación en un minuto</p>
+        <a
+          class="btn btn-primary btn-big"
+          href="https://github.com/albertcharmelo/voiceapp-landing/releases/latest/download/VoiceApp-setup.exe"
+        >⬇ Descargar VoiceApp</a>
+        <small>Versión 0.1.0 · Windows 10/11 de 64 bits · ~1,5 MB</small>
+      </div>
+    </section>
+
+    <!-- ─── Instructivo de instalación ────────────────────────── -->
+    <section class="install" id="instalar">
+      <h2 data-reveal>¿Cómo la <span class="grad">instalo</span>?</h2>
+      <ol class="steps install-steps">
+        <li class="step" data-reveal>
+          <span class="num">1</span>
+          <h3>Descarga el instalador</h3>
+          <p>Pulsa el botón <strong>Descargar VoiceApp</strong> de arriba. Se guardará un archivo llamado <code>VoiceApp-setup.exe</code> en tu carpeta de Descargas.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="num">2</span>
+          <h3>Ábrelo con doble clic</h3>
+          <p>Ve a tu carpeta <strong>Descargas</strong> y haz doble clic sobre <code>VoiceApp-setup.exe</code> para iniciar la instalación.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="num">3</span>
+          <h3>Si Windows te avisa, no te asustes</h3>
+          <p>Puede salir una ventana azul que dice <em>«Windows protegió su PC»</em>. Es normal en apps nuevas: pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="num">4</span>
+          <h3>Siguiente, siguiente, listo</h3>
+          <p>Acepta los pasos del instalador. Al terminar, VoiceApp se abre sola y queda esperando en la bandeja del sistema (junto al reloj).</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="num">5</span>
+          <h3>¡A dictar!</h3>
+          <p>Abre WhatsApp, el correo o donde quieras escribir, mantén <kbd>Ctrl</kbd> + <kbd>.</kbd>, habla, suelta… y el texto aparece solo. ✨</p>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <p>Hecha con ❤️ para escribir sin esfuerzo · VoiceApp {new Date().getFullYear()}</p>
+    </footer>
+
+    <script>
+      import { animate, inView, press } from "motion";
+
+      const DEMO_TEXT =
+        "Hola mi amor, ¿cómo amaneciste hoy? Te escribo esto solo con mi voz ✨";
+
+      {
+        // ── Reveal on scroll ──────────────────────────────────
+        document.querySelectorAll("[data-reveal]").forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(22px)";
+        });
+        inView(
+          "[data-reveal]",
+          (el) => {
+            animate(
+              el,
+              { opacity: 1, transform: "translateY(0px)" },
+              { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+            );
+          },
+          { amount: 0.3 }
+        );
+
+        // ── Hover spring en tarjetas ──────────────────────────
+        document.querySelectorAll(".card, .step").forEach((card) => {
+          card.addEventListener("mouseenter", () =>
+            animate(card, { scale: 1.03, y: -4 }, { type: "spring", stiffness: 300, damping: 18 })
+          );
+          card.addEventListener("mouseleave", () =>
+            animate(card, { scale: 1, y: 0 }, { type: "spring", stiffness: 300, damping: 18 })
+          );
+        });
+
+        // ── Botones con feedback táctil ───────────────────────
+        press(".btn", (el) => {
+          animate(el, { scale: 0.94 }, { type: "spring", stiffness: 500, damping: 20 });
+          return () => animate(el, { scale: 1 }, { type: "spring", stiffness: 500, damping: 15 });
+        });
+
+        // ── Demo del overlay ──────────────────────────────────
+        const pill = document.getElementById("pill");
+        const pillMic = document.getElementById("pill-mic");
+        const pillLabel = document.getElementById("pill-label");
+        const bars = [...document.querySelectorAll("#wave rect")];
+        const demoInput = document.getElementById("demo-input");
+        const demoSent = document.getElementById("demo-sent");
+        const hint = document.getElementById("demo-hint");
+
+        let running = false;
+        let waveTimer;
+
+        function startWave() {
+          waveTimer = setInterval(() => {
+            bars.forEach((b) => {
+              const h = 4 + Math.random() * 22;
+              animate(b, { height: h, y: (30 - h) / 2 }, { duration: 0.1 });
+            });
+          }, 90);
+        }
+        function stopWave() {
+          clearInterval(waveTimer);
+          bars.forEach((b) => animate(b, { height: 4, y: 13 }, { duration: 0.2 }));
+        }
+
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        async function runDemo() {
+          if (running) return;
+          running = true;
+          demoSent.hidden = true;
+          demoInput.textContent = "";
+          hint.style.visibility = "hidden";
+
+          // 1. Aparece el panel "escuchando"
+          pill.hidden = false;
+          pillMic.classList.add("live");
+          pillLabel.textContent = "Escuchando…";
+          animate(
+            pill,
+            { opacity: [0, 1], transform: ["scale(0.9) translateY(10px)", "scale(1) translateY(0px)"] },
+            { duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }
+          );
+          startWave();
+          await sleep(2200);
+
+          // 2. Transcribiendo
+          pillMic.classList.remove("live");
+          pillLabel.textContent = "Transcribiendo…";
+          stopWave();
+          await sleep(1100);
+
+          // 3. Typewriter en el campo de texto
+          animate(pill, { opacity: 0, transform: "scale(0.94) translateY(8px)" }, { duration: 0.25 }).finished.then(
+            () => (pill.hidden = true)
+          );
+          for (let i = 1; i <= DEMO_TEXT.length; i++) {
+            demoInput.textContent = DEMO_TEXT.slice(0, i);
+            await sleep(22);
+          }
+          await sleep(600);
+
+          // 4. "Enviar" el mensaje
+          demoSent.textContent = DEMO_TEXT;
+          demoSent.hidden = false;
+          demoInput.textContent = "";
+          animate(
+            demoSent,
+            { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0px)"] },
+            { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+          );
+
+          hint.style.visibility = "visible";
+          running = false;
+        }
+
+        document.getElementById("btn-demo").addEventListener("click", () => {
+          document.getElementById("demo").scrollIntoView({ behavior: "smooth", block: "center" });
+          runDemo();
+        });
+
+        // El mismo atajo real de la app dispara la demo en la página
+        window.addEventListener("keydown", (e) => {
+          if (e.ctrlKey && e.key === ".") {
+            e.preventDefault();
+            runDemo();
+          }
+        });
+      }
+    </script>
+
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg: #0d0d12;
+        --panel: #16161d;
+        --panel-2: #1c1c25;
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.55);
+        --blue: #5a9bff;
+        --violet: #7b5cf5;
+        --border: rgba(255, 255, 255, 0.09);
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        background:
+          radial-gradient(900px 500px at 50% -10%, rgba(90, 155, 255, 0.14), transparent 65%),
+          radial-gradient(700px 400px at 85% 30%, rgba(123, 92, 245, 0.10), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      kbd {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        padding: 1px 7px;
+        font-family: inherit;
+        font-size: 0.9em;
+      }
+
+      .grad {
+        background: linear-gradient(90deg, var(--blue), var(--violet));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* ── Nav ── */
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        max-width: 1000px; margin: 0 auto; padding: 20px 24px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+      .brand img { border-radius: 8px; }
+
+      /* ── Botones ── */
+      .btn {
+        display: inline-block;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--panel-2);
+        color: var(--text);
+        font: inherit; font-weight: 600;
+        padding: 12px 22px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--blue), var(--violet));
+        border: none;
+        box-shadow: 0 6px 24px rgba(90, 155, 255, 0.35);
+      }
+      .btn-ghost { background: transparent; }
+      .btn-small { padding: 8px 16px; font-size: 14px; }
+      .btn-big { padding: 15px 34px; font-size: 17px; }
+
+      /* ── Hero ── */
+      .hero {
+        max-width: 780px; margin: 0 auto; padding: 60px 24px 40px;
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 13.5px; color: var(--muted);
+        border: 1px solid var(--border); border-radius: 999px;
+        padding: 6px 14px; margin-bottom: 22px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.12; letter-spacing: -0.02em; }
+      .hero .sub { color: var(--muted); font-size: 18px; margin: 20px auto 30px; max-width: 560px; }
+      .hero .sub strong { color: var(--text); }
+      .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+      /* ── Demo ── */
+      .demo { position: relative; margin: 56px auto 0; max-width: 520px; }
+      .fake-chat {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+        text-align: left;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .fake-title { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+      .fake-msg {
+        border-radius: 14px; padding: 9px 13px; font-size: 14.5px;
+        max-width: 85%; margin-bottom: 8px; width: fit-content;
+      }
+      .fake-msg.them { background: var(--panel-2); }
+      .fake-msg.me {
+        background: linear-gradient(135deg, var(--blue), var(--violet));
+        margin-left: auto;
+      }
+      .fake-input {
+        border: 1px solid var(--border); border-radius: 12px;
+        background: var(--panel-2);
+        min-height: 42px; margin-top: 12px;
+        padding: 9px 13px; font-size: 14.5px;
+        text-align: left;
+      }
+      .fake-caret::after {
+        content: ""; display: inline-block;
+        width: 2px; height: 1.1em; background: var(--blue);
+        vertical-align: text-bottom; margin-left: 2px;
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* Réplica del overlay real de la app */
+      .overlay-pill {
+        position: absolute; left: 50%; bottom: -34px;
+        transform: translateX(-50%);
+        display: flex; align-items: center; gap: 11px;
+        width: min(420px, 92%);
+        padding: 12px 16px;
+        background: linear-gradient(180deg, rgba(38, 38, 44, 0.97), rgba(22, 22, 27, 0.97));
+        border: 1px solid rgba(90, 155, 255, 0.45);
+        border-radius: 20px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(90, 155, 255, 0.25);
+      }
+      .overlay-pill[hidden] { display: none; }
+      .mic-badge {
+        flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%;
+        color: rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.08);
+        transition: all 0.2s;
+      }
+      .mic-badge.live {
+        color: #fff;
+        background: linear-gradient(180deg, #5a9bff, #3b6ef5);
+        box-shadow: 0 0 14px rgba(90, 155, 255, 0.6);
+      }
+      .pill-text { font-size: 13px; color: var(--muted); }
+      .demo-hint { margin-top: 56px; font-size: 13.5px; color: var(--muted); }
+
+      /* ── Secciones ── */
+      section { max-width: 1000px; margin: 0 auto; padding: 80px 24px 20px; text-align: center; }
+      section h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 40px; letter-spacing: -0.01em; }
+
+      .grid {
+        display: grid; gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        text-align: left;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .card .icon { font-size: 26px; margin-bottom: 12px; }
+      .card h3 { font-size: 17px; margin-bottom: 6px; }
+      .card p { color: var(--muted); font-size: 14.5px; }
+
+      .steps {
+        display: grid; gap: 16px; list-style: none;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .step {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px; padding: 28px 22px;
+      }
+      .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), var(--violet));
+        font-weight: 700; margin-bottom: 14px;
+      }
+      .step h3 { font-size: 16.5px; margin-bottom: 4px; }
+      .step p { color: var(--muted); font-size: 14px; }
+
+      /* ── Instructivo ── */
+      .install-steps { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .install-steps .step { text-align: left; }
+      .install-steps code {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1px 6px;
+        font-size: 0.9em;
+      }
+      .install-steps strong, .install-steps em { color: var(--text); }
+
+      /* ── Descarga ── */
+      .dl-card {
+        background: linear-gradient(180deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 52px 32px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+      }
+      .dl-icon { border-radius: 16px; box-shadow: 0 10px 30px rgba(90, 155, 255, 0.3); }
+      .dl-card p { color: var(--muted); }
+      .dl-card .btn { margin-top: 14px; }
+      .dl-card small { color: var(--muted); font-size: 12.5px; }
+
+      .footer { text-align: center; padding: 60px 24px 32px; color: var(--muted); font-size: 13.5px; }
+    </style>
+  </body>
+</html>
